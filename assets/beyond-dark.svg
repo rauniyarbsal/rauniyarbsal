@@ -1,0 +1,381 @@
+<svg width="580" height="92" viewBox="0 0 580 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Beyond the Code — Engineering mottos">
+  <style>
+    /* 100s total loop: 5 scenes x 20s each, gentle crossfade, zero blank frames */
+    @keyframes sc1 {
+      0%, 19.2% { opacity: 1; }
+      20%, 99.2% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes sc2 {
+      0%, 19.6% { opacity: 0; }
+      20.4%, 39.2% { opacity: 1; }
+      40%, 100% { opacity: 0; }
+    }
+    @keyframes sc3 {
+      0%, 39.6% { opacity: 0; }
+      40.4%, 59.2% { opacity: 1; }
+      60%, 100% { opacity: 0; }
+    }
+    @keyframes sc4 {
+      0%, 59.6% { opacity: 0; }
+      60.4%, 79.2% { opacity: 1; }
+      80%, 100% { opacity: 0; }
+    }
+    @keyframes sc5 {
+      0%, 79.6% { opacity: 0; }
+      80.4%, 99.0% { opacity: 1; }
+      99.5%, 100% { opacity: 0; }
+    }
+
+    /* Quote upward slide-in (8px -> 0) synchronized with each scene entrance */
+    @keyframes q1-slide {
+      0%, 20% { transform: translateY(0px); }
+      99.1% { transform: translateY(8px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes q2-slide {
+      0%, 19.5% { transform: translateY(8px); }
+      20.5%, 40% { transform: translateY(0px); }
+      100% { transform: translateY(8px); }
+    }
+    @keyframes q3-slide {
+      0%, 39.5% { transform: translateY(8px); }
+      40.5%, 60% { transform: translateY(0px); }
+      100% { transform: translateY(8px); }
+    }
+    @keyframes q4-slide {
+      0%, 59.5% { transform: translateY(8px); }
+      60.5%, 80% { transform: translateY(0px); }
+      100% { transform: translateY(8px); }
+    }
+    @keyframes q5-slide {
+      0%, 79.5% { transform: translateY(8px); }
+      80.5%, 100% { transform: translateY(0px); }
+    }
+
+    /* Scene indicator active marker glide synchronized with 20s transitions */
+    @keyframes ind-glide {
+      0%, 19.2% { transform: translateX(0px); }
+      20.0%, 39.2% { transform: translateX(12px); }
+      40.0%, 59.2% { transform: translateX(24px); }
+      60.0%, 79.2% { transform: translateX(36px); }
+      80.0%, 99.0% { transform: translateX(48px); }
+      99.8%, 100% { transform: translateX(0px); }
+    }
+
+    /* Scene 1: examines gear, pauses, reaches subtle realization */
+    @keyframes s1-head {
+      0%, 0.7% { transform: rotate(0deg); }
+      1.3%, 2.4% { transform: rotate(6deg); }
+      3.3%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes s1-arm {
+      0%, 0.7% { transform: translate(0px, 0px); }
+      1.3%, 2.4% { transform: translate(2.5px, -1.5px); }
+      3.3%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes s1-gear {
+      0%, 0.8% { transform: rotate(0deg); }
+      2.4%, 19.2% { transform: rotate(60deg); }
+      20%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes s1-idea {
+      0%, 2.4% { opacity: 0; transform: translateY(3px); }
+      3.3%, 19.2% { opacity: 1; transform: translateY(0px); }
+      20%, 100% { opacity: 0; }
+    }
+
+    /* Scene 2: follows path, discovers unexpected branch, investigates and identifies issue */
+    @keyframes s2-lean {
+      0%, 21.2% { transform: translateX(0px); }
+      22.0%, 23.8% { transform: translateX(2.5px); }
+      24.6%, 100% { transform: translateX(0px); }
+    }
+    @keyframes s2-head {
+      0%, 21.2% { transform: rotate(0deg); }
+      22.0%, 23.8% { transform: rotate(-5deg); }
+      24.6%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes s2-arm {
+      0%, 21.2% { transform: translate(0px, 0px); }
+      22.0%, 23.8% { transform: translate(3.5px, -5px); }
+      24.6%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes s2-dot {
+      0%, 20.6% { transform: translate(0px, 0px); opacity: 0.4; }
+      21.4% { transform: translate(11px, 0px); opacity: 1; }
+      22.4%, 39.2% { transform: translate(26px, -17px); opacity: 1; }
+      40%, 100% { transform: translate(0px, 0px); opacity: 0.4; }
+    }
+    @keyframes s2-ring {
+      0%, 22.3% { opacity: 0; transform: scale(0.7); }
+      23.2%, 39.2% { opacity: 1; transform: scale(1); }
+      40%, 100% { opacity: 0; }
+    }
+
+    /* Scene 3: assembles structure, detects instability, corrects it, confirms stability */
+    @keyframes s3-block {
+      0%, 40.5% { transform: translate(0px, -7px) rotate(0deg); opacity: 0.2; }
+      41.5% { transform: translate(0px, 0px) rotate(8deg); opacity: 1; }
+      42.4% { transform: translate(0px, 0px) rotate(8deg); opacity: 1; }
+      43.2%, 59.2% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+      60%, 100% { transform: translate(0px, -7px) rotate(0deg); opacity: 0.2; }
+    }
+    @keyframes s3-arm {
+      0%, 41.5% { transform: translate(0px, 0px); }
+      42.2%, 43.1% { transform: translate(4px, -3px); }
+      43.8%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes s3-head {
+      0%, 43.1% { transform: rotate(0deg); }
+      43.6% { transform: rotate(5deg); }
+      44.2%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes s3-check {
+      0%, 43.1% { opacity: 0; transform: scale(0.75); }
+      43.8%, 59.2% { opacity: 1; transform: scale(1); }
+      60%, 100% { opacity: 0; }
+    }
+
+    /* Scene 4: compares alternatives, removes unnecessary complexity, settles on simpler design */
+    @keyframes s4-head {
+      0%, 60.6% { transform: rotate(0deg); }
+      61.2% { transform: rotate(-4deg); }
+      61.9% { transform: rotate(4deg); }
+      62.6%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes s4-arm {
+      0%, 61.8% { transform: translate(0px, 0px); }
+      62.6% { transform: translate(4px, -2px); }
+      63.5%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes s4-clutter {
+      0%, 62.0% { opacity: 0.9; transform: translateY(0px); }
+      63.4%, 79.2% { opacity: 0.08; transform: translateY(-2px); }
+      80%, 100% { opacity: 0.9; transform: translateY(0px); }
+    }
+
+    /* Scene 5: sketches an idea and adds a meaningful new piece to developing structure */
+    @keyframes s5-head {
+      0%, 80.6% { transform: rotate(0deg); }
+      81.2%, 82.8% { transform: rotate(5deg); }
+      83.6%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes s5-arm {
+      0%, 80.6% { transform: translate(0px, 0px); }
+      81.4% { transform: translate(3px, -3px); }
+      82.2% { transform: translate(5px, -1px); }
+      83.4%, 100% { transform: translate(0px, 0px); }
+    }
+    @keyframes s5-tile {
+      0%, 82.0% { opacity: 0; transform: translateY(-5px); }
+      83.3%, 99.2% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; }
+    }
+
+    .scene-1 { animation: sc1 100s linear infinite; }
+    .scene-2 { opacity: 0; animation: sc2 100s linear infinite; }
+    .scene-3 { opacity: 0; animation: sc3 100s linear infinite; }
+    .scene-4 { opacity: 0; animation: sc4 100s linear infinite; }
+    .scene-5 { opacity: 0; animation: sc5 100s linear infinite; }
+
+    .q1 { animation: q1-slide 100s ease-out infinite; }
+    .q2 { animation: q2-slide 100s ease-out infinite; }
+    .q3 { animation: q3-slide 100s ease-out infinite; }
+    .q4 { animation: q4-slide 100s ease-out infinite; }
+    .q5 { animation: q5-slide 100s ease-out infinite; }
+
+    .s1-head { transform-origin: 44px 48px; animation: s1-head 100s ease-in-out infinite; }
+    .s1-arm { animation: s1-arm 100s ease-in-out infinite; }
+    .s1-gear { transform-origin: 84px 63px; animation: s1-gear 100s ease-out infinite; }
+    .s1-idea { animation: s1-idea 100s ease-out infinite; }
+
+    .s2-lean { animation: s2-lean 100s ease-in-out infinite; }
+    .s2-head { transform-origin: 44px 48px; animation: s2-head 100s ease-in-out infinite; }
+    .s2-arm { animation: s2-arm 100s ease-in-out infinite; }
+    .s2-dot { animation: s2-dot 100s ease-in-out infinite; }
+    .s2-ring { transform-origin: 92px 52px; animation: s2-ring 100s ease-out infinite; }
+
+    .s3-block { transform-origin: 82px 61px; animation: s3-block 100s ease-out infinite; }
+    .s3-arm { animation: s3-arm 100s ease-in-out infinite; }
+    .s3-head { transform-origin: 44px 48px; animation: s3-head 100s ease-in-out infinite; }
+    .s3-check { transform-origin: 96px 61px; animation: s3-check 100s ease-out infinite; }
+
+    .s4-head { transform-origin: 44px 48px; animation: s4-head 100s ease-in-out infinite; }
+    .s4-arm { animation: s4-arm 100s ease-in-out infinite; }
+    .s4-clutter { animation: s4-clutter 100s ease-in-out infinite; }
+
+    .s5-head { transform-origin: 44px 48px; animation: s5-head 100s ease-in-out infinite; }
+    .s5-arm { animation: s5-arm 100s ease-in-out infinite; }
+    .s5-tile { animation: s5-tile 100s ease-out infinite; }
+    .ind-active { animation: ind-glide 100s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene-1 { animation: none; opacity: 1; }
+      .scene-2, .scene-3, .scene-4, .scene-5 { animation: none; opacity: 0; }
+      .q1, .q2, .q3, .q4, .q5,
+      .s1-head, .s1-arm, .s1-gear, .s1-idea,
+      .s2-lean, .s2-head, .s2-arm, .s2-dot, .s2-ring,
+      .s3-block, .s3-arm, .s3-head, .s3-check,
+      .s4-head, .s4-arm, .s4-clutter,
+      .s5-head, .s5-arm, .s5-tile,
+      .ind-active {
+        animation: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <!-- Subtle compact editorial band (no heavy outer border) -->
+  <rect x="0" y="2" width="580" height="90" rx="10" fill="#161b22"/>
+  <line x1="114" y1="18" x2="114" y2="76" stroke="#21262d" stroke-width="1"/>
+  <line x1="20" y1="79" x2="100" y2="79" stroke="#30363d" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- SCENE 1: Less magic. More understanding. -->
+  <g class="scene-1">
+    <g>
+      <path d="M27 79 C27 59 33 52 44 52 C55 52 61 59 61 79 Z" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+      <path d="M39 52 L44 59 L49 52" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="s1-arm" x1="56" y1="64" x2="67" y2="63" stroke="#8b949e" stroke-width="2" stroke-linecap="round"/>
+      <g class="s1-head">
+        <circle cx="44" cy="36" r="11.5" fill="#e6edf3" stroke="#8b949e" stroke-width="1.6"/>
+        <path d="M32.5 34 C32.5 25.5 38 22.5 45 22.5 C51.5 22.5 55.5 26.5 55.5 32.5 C51.5 29.5 40 28.5 32.5 34 Z" fill="#30363d"/>
+        <circle cx="42.5" cy="37" r="1.25" fill="#30363d"/>
+        <circle cx="49.5" cy="37" r="1.25" fill="#30363d"/>
+        <rect x="39.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <rect x="46.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <line x1="45" y1="36.5" x2="46.5" y2="36.5" stroke="#7d8590" stroke-width="1"/></g>
+      <g class="s1-idea">
+        <circle cx="59" cy="20" r="3" fill="#2dd4bf"/>
+        <line x1="59" y1="13" x2="59" y2="15" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="64" y1="15" x2="62.5" y2="16.5" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <g class="s1-gear">
+        <circle cx="84" cy="63" r="7.5" stroke="#2dd4bf" stroke-width="2"/>
+        <circle cx="84" cy="63" r="2.4" fill="#2dd4bf"/>
+        <line x1="84" y1="52.5" x2="84" y2="55.5" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+        <line x1="84" y1="70.5" x2="84" y2="73.5" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+        <line x1="73.5" y1="63" x2="76.5" y2="63" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+        <line x1="91.5" y1="63" x2="94.5" y2="63" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g class="q1">
+      <text x="134" y="46" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.2">Less magic. More understanding.</text>
+    </g>
+  </g>
+
+  <!-- SCENE 2: The happy path is easy. The edge cases are interesting. -->
+  <g class="scene-2">
+    <g class="s2-lean">
+      <path d="M27 79 C27 59 33 52 44 52 C55 52 61 59 61 79 Z" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+      <path d="M39 52 L44 59 L49 52" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="s2-arm" x1="56" y1="64" x2="66" y2="61" stroke="#8b949e" stroke-width="2" stroke-linecap="round"/>
+      <g class="s2-head">
+        <circle cx="44" cy="36" r="11.5" fill="#e6edf3" stroke="#8b949e" stroke-width="1.6"/>
+        <path d="M32.5 34 C32.5 25.5 38 22.5 45 22.5 C51.5 22.5 55.5 26.5 55.5 32.5 C51.5 29.5 40 28.5 32.5 34 Z" fill="#30363d"/>
+        <circle cx="42.5" cy="37" r="1.25" fill="#30363d"/>
+        <circle cx="49.5" cy="37" r="1.25" fill="#30363d"/>
+        <rect x="39.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <rect x="46.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <line x1="45" y1="36.5" x2="46.5" y2="36.5" stroke="#7d8590" stroke-width="1"/></g>
+      <line x1="66" y1="69" x2="96" y2="69" stroke="#7d8590" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="96" cy="69" r="2.3" fill="#7d8590"/>
+      <path d="M76 69 C79 60 84 52 92 52" stroke="#d29922" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="92" cy="52" r="2.8" fill="#d29922"/>
+      <circle class="s2-ring" cx="92" cy="52" r="6" stroke="#d29922" stroke-width="1.3"/>
+      <circle class="s2-dot" cx="66" cy="69" r="2.6" fill="#2dd4bf"/>
+    </g>
+    <g class="q2">
+      <text x="134" y="36" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.2">The happy path is easy.<tspan x="134" dy="22">The edge cases are interesting.</tspan></text>
+    </g>
+  </g>
+
+  <!-- SCENE 3: Make it work. Make it reliable. -->
+  <g class="scene-3">
+    <g>
+      <path d="M27 79 C27 59 33 52 44 52 C55 52 61 59 61 79 Z" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+      <path d="M39 52 L44 59 L49 52" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="s3-arm" x1="56" y1="64" x2="66" y2="61" stroke="#8b949e" stroke-width="2" stroke-linecap="round"/>
+      <g class="s3-head">
+        <circle cx="44" cy="36" r="11.5" fill="#e6edf3" stroke="#8b949e" stroke-width="1.6"/>
+        <path d="M32.5 34 C32.5 25.5 38 22.5 45 22.5 C51.5 22.5 55.5 26.5 55.5 32.5 C51.5 29.5 40 28.5 32.5 34 Z" fill="#30363d"/>
+        <circle cx="42.5" cy="37" r="1.25" fill="#30363d"/>
+        <circle cx="49.5" cy="37" r="1.25" fill="#30363d"/>
+        <rect x="39.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <rect x="46.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <line x1="45" y1="36.5" x2="46.5" y2="36.5" stroke="#7d8590" stroke-width="1"/></g>
+      <rect x="69" y="67" width="11" height="9" rx="2" fill="#30363d" stroke="#7d8590" stroke-width="1.1"/>
+      <rect x="82" y="67" width="11" height="9" rx="2" fill="#30363d" stroke="#7d8590" stroke-width="1.1"/>
+      <rect class="s3-block" x="74" y="56" width="14" height="9" rx="2" fill="#2dd4bf"/>
+      <path class="s3-check" d="M92 61 L94.5 63.5 L99 58.5" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="q3">
+      <text x="134" y="46" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.2">Make it work. Make it reliable.</text>
+    </g>
+  </g>
+
+  <!-- SCENE 4: Simple systems. Thoughtful tradeoffs. -->
+  <g class="scene-4">
+    <g>
+      <path d="M27 79 C27 59 33 52 44 52 C55 52 61 59 61 79 Z" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+      <path d="M39 52 L44 59 L49 52" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="s4-arm" x1="56" y1="64" x2="66" y2="62" stroke="#8b949e" stroke-width="2" stroke-linecap="round"/>
+      <g class="s4-head">
+        <circle cx="44" cy="36" r="11.5" fill="#e6edf3" stroke="#8b949e" stroke-width="1.6"/>
+        <path d="M32.5 34 C32.5 25.5 38 22.5 45 22.5 C51.5 22.5 55.5 26.5 55.5 32.5 C51.5 29.5 40 28.5 32.5 34 Z" fill="#30363d"/>
+        <circle cx="42.5" cy="37" r="1.25" fill="#30363d"/>
+        <circle cx="49.5" cy="37" r="1.25" fill="#30363d"/>
+        <rect x="39.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <rect x="46.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <line x1="45" y1="36.5" x2="46.5" y2="36.5" stroke="#7d8590" stroke-width="1"/></g>
+      <line x1="72" y1="68" x2="92" y2="68" stroke="#2dd4bf" stroke-width="2"/>
+      <circle cx="71" cy="68" r="3.8" fill="#2dd4bf"/>
+      <circle cx="93" cy="68" r="3.8" fill="#2dd4bf"/>
+      <g class="s4-clutter">
+        <line x1="71" y1="64" x2="78" y2="52" stroke="#7d8590" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <line x1="93" y1="64" x2="88" y2="51" stroke="#7d8590" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <line x1="78" y1="52" x2="88" y2="51" stroke="#7d8590" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <circle cx="78" cy="52" r="2.7" stroke="#7d8590" stroke-width="1.3"/>
+        <circle cx="88" cy="51" r="2.7" stroke="#7d8590" stroke-width="1.3"/>
+      </g>
+    </g>
+    <g class="q4">
+      <text x="134" y="46" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.2">Simple systems. Thoughtful tradeoffs.</text>
+    </g>
+  </g>
+
+  <!-- SCENE 5: Stay curious. Keep building. -->
+  <g class="scene-5">
+    <g>
+      <path d="M27 79 C27 59 33 52 44 52 C55 52 61 59 61 79 Z" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/>
+      <path d="M39 52 L44 59 L49 52" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="s5-arm" x1="56" y1="65" x2="67" y2="59" stroke="#8b949e" stroke-width="2" stroke-linecap="round"/>
+      <g class="s5-head">
+        <circle cx="44" cy="36" r="11.5" fill="#e6edf3" stroke="#8b949e" stroke-width="1.6"/>
+        <path d="M32.5 34 C32.5 25.5 38 22.5 45 22.5 C51.5 22.5 55.5 26.5 55.5 32.5 C51.5 29.5 40 28.5 32.5 34 Z" fill="#30363d"/>
+        <circle cx="42.5" cy="37" r="1.25" fill="#30363d"/>
+        <circle cx="49.5" cy="37" r="1.25" fill="#30363d"/>
+        <rect x="39.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <rect x="46.5" y="34" width="5.5" height="5.5" rx="1.5" stroke="#7d8590" stroke-width="1"/>
+        <line x1="45" y1="36.5" x2="46.5" y2="36.5" stroke="#7d8590" stroke-width="1"/></g>
+      <rect x="73" y="66" width="9" height="9" rx="2" stroke="#7d8590" stroke-width="1.3"/>
+      <rect x="85" y="66" width="9" height="9" rx="2" stroke="#7d8590" stroke-width="1.3"/>
+      <rect x="73" y="54" width="9" height="9" rx="2" stroke="#7d8590" stroke-width="1.3"/>
+      <rect class="s5-tile" x="85" y="54" width="9" height="9" rx="2" fill="#2dd4bf"/>
+    </g>
+    <g class="q5">
+      <text x="134" y="46" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="-0.2">Stay curious. Keep building.</text>
+    </g>
+  </g>
+
+  <!-- Subtle 5-Scene Gliding Indicator -->
+  <g aria-hidden="true">
+    <circle cx="138" cy="75" r="2" fill="#30363d"/>
+    <circle cx="150" cy="75" r="2" fill="#30363d"/>
+    <circle cx="162" cy="75" r="2" fill="#30363d"/>
+    <circle cx="174" cy="75" r="2" fill="#30363d"/>
+    <circle cx="186" cy="75" r="2" fill="#30363d"/>
+    <rect class="ind-active" x="134" y="73" width="8" height="4" rx="2" fill="#2dd4bf"/>
+  </g>
+</svg>
